@@ -1,0 +1,72 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+// PART A: Class Design
+class BankAccount {
+private:
+    int accountNumber;
+    string accountHolder;
+    double balance;
+
+public:
+    // PART B: Constructor
+    BankAccount(int accNum, string name, double initialBalance) {
+        accountNumber = accNum;
+        accountHolder = name;
+        balance = initialBalance;
+    }
+
+    // PART C: Member Functions
+    
+    // 1. Deposit money
+    void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            cout << "Deposit: " << amount << endl;
+            cout << "New Balance: " << balance << endl;
+        }
+    }
+
+    // 2. Withdraw money with insufficient funds check
+    void withdraw(double amount) {
+        if (amount > balance) {
+            cout << "Withdrawal: " << amount << " - Insufficient funds!" << endl;
+        } else if (amount > 0) {
+            balance -= amount;
+            cout << "Withdrawal: " << amount << endl;
+            cout << "New Balance: " << balance << endl;
+        }
+    }
+
+    // 3. Display account details
+    void displayAccount() const {
+        cout << "Account Number: " << accountNumber << endl;
+        cout << "Account Holder: " << accountHolder << endl;
+        cout << "Balance: " << balance << endl;
+    }
+};
+
+// PART D: Main Function
+int main() {
+    // 1. Create at least 2 BankAccount objects
+    BankAccount account1(101, "John", 5000.0);
+    BankAccount account2(102, "Sarah", 3000.0);
+
+    // Testing Account 1 (Matching Sample Output)
+    account1.displayAccount();
+    cout << endl;
+    
+    // 2. Perform actions
+    account1.deposit(1000.0);    // One deposit
+    cout << endl;
+    account1.withdraw(2000.0);   // One withdrawal
+    cout << endl;
+
+    // 3. Display updated information for the second account
+    cout << "--- Second Account Details ---" << endl;
+    account2.displayAccount();
+
+    return 0;
+}
